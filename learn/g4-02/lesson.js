@@ -1,0 +1,146 @@
+// 四年級〈一段裡面也要排隊〉的互動題目。facts 是講義事實編號，對照 ../../g4-02-event-layers/brief.md。
+// 句子都是自編示範句；欄位怎麼寫看 spec/spec.md 第二批。
+window.LESSON = {
+  schema: 1,
+  id: 'g4-02',
+  title: '一段裡面也要排隊',
+  subtitle: '四年級記敘文（寫一件事）：從骨架長出肉',
+  animation: '../../g4-02-event-layers/index.html?embed=1',
+  intro: {
+    lines: ['先看動畫。', '動畫停下來時，換你動手。', '最後寫一張自己的學習單。'],
+    start: '開始看動畫',
+  },
+  stops: [
+    {
+      id: 'sort',
+      type: 'order-label',
+      afterSeg: 4,
+      facts: ['F1', 'F3', 'F6'],
+      title: '分一分、排一排',
+      recap: '細節是 a，感覺是 b。細節照開始、接著、後來排，最後用一句感覺收起來。',
+      prompt: '這三句話裡，哪幾句是 a，哪一句是 b？標好以後，再把它們排成一段。',
+      labels: [
+        { id: 'a', text: 'a 細節' },
+        { id: 'b', text: 'b 感覺' },
+      ],
+      items: [
+        { id: 's1', text: '一隻白鷺鷥停在田裡，低著頭找東西吃。', label: 'a', rank: 1, clues: [] },
+        { id: 's2', text: '過了一會兒，牠啄到一條小魚，一口吞下去。', label: 'a', rank: 2, clues: ['過了一會兒'] },
+        { id: 's3', text: '我覺得牠真是一位有耐心的釣魚高手！', label: 'b', rank: 3, clues: ['我覺得'] },
+      ],
+      start: ['s2', 's3', 's1'],
+      missing: '還有 {n} 句沒標 a 或 b，標好再對答案。',
+      hints: {
+        label: ['先找找看，哪一句說出「我」的感覺？那一句是 b。', '看看畫起來的字：「我覺得」。說出感覺的這句是 b，其他兩句是 a。'],
+        order: ['a 和 b 都標對了！再想一想：哪一件事先發生？感覺要放在哪裡？', '看看畫起來的字：「過了一會兒」說的是後來的事。說出感覺的 b 放最後。'],
+      },
+      success: '對了！先寫看到白鷺鷥，再寫牠後來做了什麼，最後寫感覺。',
+      reveal: '解答：白鷺鷥停在田裡（a）、過了一會兒啄到小魚（a）、我覺得牠很有耐心（b）。',
+      next: '看下一段',
+    },
+    {
+      id: 'tree',
+      type: 'order',
+      afterSeg: 5,
+      facts: ['F3', 'F8'],
+      title: '跟著眼睛排一排',
+      recap: '寫看到的景物，句子可以跟著眼睛由上而下走。',
+      prompt: '抬頭看一棵大樹。照「由上而下」的順序，把三句話排好。',
+      items: [
+        { id: 't1', text: '樹頂的鳥窩裡，兩隻小鳥吱吱叫。', rank: 1, clues: ['樹頂'] },
+        { id: 't2', text: '樹幹上，一排螞蟻忙著搬餅乾屑。', rank: 2, clues: ['樹幹'] },
+        { id: 't3', text: '樹下的草地上，落了滿地的小黃花。', rank: 3, clues: ['樹下'] },
+      ],
+      start: ['t2', 't3', 't1'],
+      hints: {
+        order: ['找找看，每一句說的是大樹的哪個地方？', '看看畫起來的字，那是看到的地方。哪一個最高？哪一個最低？'],
+      },
+      success: '對了！眼睛從樹頂走到樹下，句子也跟著走。',
+      reveal: '解答：樹頂的小鳥、樹幹上的螞蟻、樹下的小黃花。',
+      next: '看下一段',
+    },
+    {
+      id: 'guess',
+      type: 'choice',
+      afterSeg: 6,
+      facts: ['F6'],
+      title: '猜一猜',
+      recap: '每一段都先寫細節，最後寫感覺。',
+      prompt: '文章的最後一段，會是感覺寫得多，還是事情寫得多？猜猜看，猜錯沒關係。',
+      options: [
+        { id: 'feel', text: '感覺寫得比較多' },
+        { id: 'fact', text: '事情寫得比較多' },
+      ],
+      answer: 'feel',
+      next: '來看看答案',
+      echo: {
+        afterSeg: 7,
+        right: '你剛剛猜「感覺寫得比較多」，猜對了！',
+        wrong: '你剛剛猜「事情寫得比較多」。看完就知道了：最後一段是感覺寫得比較多。',
+      },
+    },
+  ],
+  worksheet: {
+    facts: ['F1', 'F3', 'F5', 'F6', 'F9'],
+    title: '到超級市場',
+    ready: '動畫看完了，換你寫〈到超級市場〉。',
+    go: '開始寫學習單',
+    privacy: '寫「我和媽媽」這樣的稱呼就好，不要寫真實姓名、電話或地址。',
+    keywordsTitle: '第一步：每一格先寫幾個字',
+    keywordsTip: '照每一段的順序想，不用寫成完整的句子。',
+    labels: [
+      { id: 'a', text: 'a 細節' },
+      { id: 'b', text: 'b 感覺' },
+    ],
+    blocks: [
+      {
+        id: 'why', name: '第一段　為什麼去',
+        cells: [
+          { id: 'cause', name: '原因', kind: 'a', tip: '為什麼要去？' },
+          { id: 'way', name: '經過', kind: 'a', tip: '怎麼去的？路上怎麼樣？' },
+          { id: 'result', name: '結果', kind: 'a', tip: '到了哪裡？' },
+          { id: 'feel', name: '感覺', kind: 'b', tip: '到了那裡，你心裡覺得怎麼樣？' },
+        ],
+      },
+      {
+        id: 'see', name: '第二段　看到什麼',
+        cells: [
+          { id: 'top', name: '上面', kind: 'a', tip: '抬頭看到什麼？' },
+          { id: 'middle', name: '中間', kind: 'a', tip: '架子上有什麼？' },
+          { id: 'bottom', name: '下面', kind: 'a', tip: '低頭看到什麼？' },
+          { id: 'feel', name: '感覺', kind: 'b', tip: '看到這些，你覺得怎麼樣？' },
+        ],
+      },
+      {
+        id: 'special', name: '第三段　特別的事',
+        cells: [
+          { id: 'start', name: '開始', kind: 'a', tip: '一開始發生什麼事？' },
+          { id: 'next', name: '接著', kind: 'a', tip: '接著呢？' },
+          { id: 'then', name: '後來', kind: 'a', tip: '後來變成怎麼樣？' },
+          { id: 'feel', name: '感覺', kind: 'b', tip: '那時候你心裡覺得怎麼樣？' },
+        ],
+      },
+      {
+        id: 'end', name: '第四段　感想',
+        cells: [
+          { id: 'did', name: '做了什麼', kind: 'a', tip: '最後做了什麼事？' },
+          { id: 'feel', name: '感覺', kind: 'b', tip: '想到這一天，你覺得怎麼樣？' },
+          { id: 'wish', name: '下次的心願', kind: 'b', tip: '下次還想做什麼？' },
+        ],
+      },
+    ],
+    composeTitle: '第二步：挑一段，寫成完整的句子',
+    composeTip: '照那一段的順序，一句寫一行。寫完以後，自己標標看這句是 a 還是 b。',
+    checkTitle: '第三步：自己檢查',
+    checks: {
+      empty: '還有 {n} 格空著，想到再補就好。',
+      noText: '還沒寫句子。挑一段，先寫一句試試看。',
+      noStop: '第 {n} 句最後少了句號。',
+      ink: '第 {n} 句是手寫的，電腦看不出句號，請自己看一看。',
+      noLabel: '第 {n} 句還沒標 a 或 b。',
+      lastNotB: '最後一句不是 b。想一想，要不要在最後加一句你的感覺？',
+      fine: '格子、句號和 a、b 都檢查好了。',
+      human: '句子順不順、好不好，電腦看不出來，請拿給老師或家人看。',
+    },
+  },
+};

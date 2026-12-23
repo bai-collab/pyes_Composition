@@ -1,0 +1,127 @@
+// 三年級〈一封信有五個部分〉的互動題目。facts 是講義事實編號，對照 ../../g3-08-letter-format/brief.md。
+// R 開頭是做動畫時的推論。句子都是自編示範句；欄位怎麼寫看 spec/spec.md 第二批。
+window.LESSON = {
+  schema: 1,
+  id: 'g3-08',
+  title: '一封信有五個部分',
+  subtitle: '三年級應用文（書信）第 1 集',
+  animation: '../../g3-08-letter-format/index.html?embed=1',
+  intro: {
+    lines: ['先看動畫。', '動畫停下來時，換你動手。', '最後寫一張自己的學習單。'],
+    start: '開始看動畫',
+  },
+  stops: [
+    {
+      id: 'guess',
+      type: 'choice',
+      afterSeg: 1,
+      facts: ['F4'],
+      title: '猜一猜',
+      recap: '書信是寫給一個人看的。',
+      prompt: '一封信的最上面，要先寫什麼？猜猜看，猜錯沒關係。',
+      options: [
+        { id: 'me', text: '先寫上自己的名字' },
+        { id: 'you', text: '先叫一叫收信的人' },
+      ],
+      answer: 'you',
+      next: '來看看答案',
+      echo: {
+        afterSeg: 2,
+        right: '你剛剛猜「先叫收信的人」，猜對了！最上面是稱謂語，就是叫對方。',
+        wrong: '你剛剛猜「先寫自己的名字」。看這裡：最上面是稱謂語，要先叫對方。',
+      },
+    },
+    {
+      id: 'body',
+      type: 'bins',
+      afterSeg: 4,
+      facts: ['F4', 'R2'],
+      title: '事情還是想法',
+      recap: '這一篇的正文：先說一件事，再說我的想法，最後總結。',
+      prompt: '哪些句子在說「一件事」？哪些在說「我的想法」？',
+      bins: [
+        { id: 'event', text: '一件事', desc: '發生過、做過的事' },
+        { id: 'idea', text: '我的想法', desc: '心裡怎麼想、怎麼覺得' },
+      ],
+      items: [
+        { id: 's1', text: '我覺得學騎車沒有我想的那麼可怕。', bin: 'idea', clues: ['我覺得'] },
+        { id: 's2', text: '上個月哥哥扶著腳踏車後座，陪我練了一個下午。', bin: 'event', clues: ['上個月'] },
+        { id: 's3', text: '原來自己動手做的東西，吃起來特別香。', bin: 'idea', clues: ['原來'] },
+        { id: 's4', text: '星期天阿嬤教我包水餃，我包了十顆。', bin: 'event', clues: ['星期天'] },
+      ],
+      start: ['s1', 's2', 's4', 's3'],
+      missing: '還有 {n} 句沒放進框裡，放好再對答案。',
+      hints: {
+        bin: ['一句一句問：這句是在說發生了什麼事，還是在說心裡怎麼想？', '看看畫起來的字：哪些在說什麼時候做的？哪些是要說出心裡話了？'],
+      },
+      success: '對了！做過的事和心裡的想法，你分得出來了。',
+      reveal: '解答：練騎車、包水餃是一件事；「沒有那麼可怕」「原來特別香」是我的想法。',
+      next: '看下一段',
+    },
+    {
+      id: 'letter',
+      type: 'order',
+      afterSeg: 8,
+      facts: ['F4', 'R1'],
+      title: '把信排回去',
+      recap: '一封信有五個部分，要照順序寫。',
+      prompt: '阿公收到的信被剪成五張紙條了。由上到下排回去。',
+      items: [
+        { id: 'c1', text: '親愛的阿公：', rank: 1, clues: ['親愛的'] },
+        { id: 'c2', text: '暑假您帶我到田裡拔花生，我覺得很好玩。謝謝阿公！', rank: 2, clues: [] },
+        { id: 'c3', text: '祝　阿公身體健康', rank: 3, clues: ['祝'] },
+        { id: 'c4', text: '孫女　小米', rank: 4, clues: ['孫女'] },
+        { id: 'c5', text: '八月五日', rank: 5, clues: ['八月五日'] },
+      ],
+      start: ['c3', 'c5', 'c1', 'c4', 'c2'],
+      hints: {
+        order: ['想一想：哪一張在叫收信的人？哪一張在說想說的話？', '看看畫起來的字：「祝」是祝福，「孫女」是寫信的人。再想想動畫裡五張牌子的順序。'],
+      },
+      success: '對了！稱謂語、正文、祝福語、署名、日期，一封信排好了。',
+      reveal: '解答：叫阿公、說拔花生的事、祝福阿公、署名小米、最後寫日期。',
+      next: '看最後一段',
+    },
+  ],
+  worksheet: {
+    facts: ['F2', 'F3', 'F4', 'R1', 'R2'],
+    title: '給爸爸的一封信',
+    ready: '動畫看完了，換你寫〈給爸爸的一封信〉。',
+    go: '開始寫學習單',
+    privacy: '署名寫小名或代號就好。不要寫真實姓名、電話、地址或學校名稱。',
+    keywordsTitle: '第一步：照信的順序，每一格先寫幾個字',
+    keywordsTip: '也可以寫給照顧你的大人。不用寫成完整的句子。',
+    blocks: [
+      {
+        id: 'open', name: '信的開頭', compose: false,
+        cells: [{ id: 'call', name: '稱謂語', tip: '你要怎麼叫收信的人？' }],
+      },
+      {
+        id: 'body', name: '正文',
+        cells: [
+          { id: 'event', name: '一件事', tip: '想跟他說哪一件事？' },
+          { id: 'idea', name: '我的想法', tip: '那件事讓你覺得怎麼樣？' },
+          { id: 'sum', name: '總結', tip: '最後想跟他說什麼？' },
+        ],
+      },
+      {
+        id: 'close', name: '信的結尾', compose: false,
+        cells: [
+          { id: 'wish', name: '祝福語', tip: '你想祝他什麼？' },
+          { id: 'sign', name: '署名', tip: '先寫小名或代號，印出來再手寫名字。' },
+          { id: 'date', name: '日期', tip: '今天是幾月幾日？' },
+        ],
+      },
+    ],
+    composeTitle: '第二步：按「正文」，寫成完整的句子',
+    composeTip: '一件事、我的想法、總結，各寫一句。開頭和結尾填格子就好。',
+    checkTitle: '第三步：自己檢查',
+    checks: {
+      empty: '還有 {n} 格空著，想到再補就好。',
+      noText: '還沒寫句子。先寫一句試試看。',
+      noStop: '第 {n} 句最後少了句號。',
+      ink: '第 {n} 句是手寫的，電腦看不出句號，請自己看一看。',
+      fine: '格子和句號都檢查好了。',
+      human: '句子順不順、好不好，電腦看不出來，請拿給老師或家人看。',
+    },
+  },
+};
